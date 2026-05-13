@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060608;
+  --surface: rgba(10,10,18,0.85);
+  --card: rgba(14,14,22,0.9);
+  --border: #1e1e2e;
+  --gold: #f0c040;
+  --gold2: #e8a020;
+  --text: #f5f0e8;
+  --muted: #6a6a80;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px 100px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── BACKGROUND IMAGE ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.18) saturate(0.6);
+  z-index: -2;
+}
+
+/* ── DARK OVERLAY GRADIENT ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(240,192,64,0.08) 0%, transparent 60%),
+    linear-gradient(to bottom, rgba(6,6,8,0.5) 0%, rgba(6,6,8,0.75) 100%);
+  z-index: -1;
+}
+
+/* ── HEADER ── */
+.site-header {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-align: center;
+  padding: 48px 0 4px;
+  width: 100%;
+  text-shadow: 0 0 40px rgba(240,192,64,0.6), 0 2px 8px rgba(0,0,0,0.8);
+  animation: fadeDown 0.8s ease both;
+}
+
+/* Since we can't add a div, simulate header with input margin-top */
+input#movie {
+  display: block;
+  width: min(560px, 92vw);
+  margin: 44px auto 0;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 4px 4px 0 0;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  padding: 18px 24px;
+  outline: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s;
+}
+
+input#movie::placeholder { color: var(--muted); }
+
+input#movie:focus {
+  border-color: var(--gold);
+  background: rgba(14,14,22,0.95);
+  box-shadow: 0 0 0 4px rgba(240,192,64,0.12), 0 20px 60px rgba(0,0,0,0.5);
+}
+
+button {
+  display: block;
+  width: min(560px, 92vw);
+  margin: 0 auto 60px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+  color: #0a0808;
+  border: none;
+  border-radius: 0 0 4px 4px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.3em;
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 8px 30px rgba(240,192,64,0.4);
+  transform: translateY(-1px);
+}
+button:active { transform: translateY(1px); }
+
+/* ── MOVIE RESULTS ── */
+h1#title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  letter-spacing: 0.05em;
+  color: var(--text);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 36px;
+  text-shadow:
+    0 0 80px rgba(240,192,64,0.3),
+    0 2px 12px rgba(0,0,0,0.9);
+  animation: fadeUp 0.6s ease both;
+}
+
+h1#title:not(:empty)::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 12px auto 0;
+}
+
+img#poster {
+  display: block;
+  width: min(300px, 85vw);
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 auto 40px;
+  box-shadow:
+    0 0 0 1px rgba(240,192,64,0.25),
+    0 0 50px rgba(240,192,64,0.12),
+    0 30px 80px rgba(0,0,0,0.9),
+    0 60px 120px rgba(0,0,0,0.6);
+  animation: posterReveal 0.7s 0.1s ease both;
+  filter: saturate(1.1) contrast(1.05);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+img#poster:hover {
+  transform: scale(1.04) translateY(-8px);
+  box-shadow:
+    0 0 0 2px rgba(240,192,64,0.5),
+    0 0 70px rgba(240,192,64,0.22),
+    0 40px 100px rgba(0,0,0,0.95);
+}
+
+p#plot {
+  width: min(560px, 92vw);
+  margin: 0 auto 20px;
+  padding: 24px 28px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.97rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #c0bcb4;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+p#director {
+  width: min(560px, 92vw);
+  margin: 0 auto;
+  padding: 16px 28px;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--gold2);
+  text-align: center;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+p#director:not(:empty)::before {
+  content: 'DIRECTED BY  ';
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes posterReveal {
+  from { opacity: 0; transform: scale(0.93) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #060608; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold2); }
+
+::selection { background: rgba(240,192,64,0.25); color: var(--text); }
